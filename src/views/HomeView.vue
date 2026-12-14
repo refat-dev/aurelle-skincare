@@ -8,7 +8,8 @@
 import { computed, onMounted, onUnmounted, ref, nextTick } from "vue";
 import { RouterLink } from "vue-router";
 import gsap from "gsap";
-import ProductArt from "@/components/ProductArt.vue";
+import Photo from "@/components/Photo.vue";
+import { productPhotos, sitePhotos, postPhotos } from "@/data/images.js";
 import ProductCard from "@/components/ProductCard.vue";
 import Countdown from "@/components/Countdown.vue";
 import BeforeAfter from "@/components/BeforeAfter.vue";
@@ -56,7 +57,7 @@ const insta = computed(() => [...products, ...products].slice(0, 16));
   <!-- HERO -->
   <section ref="hero" class="hero" :style="{ background: slides[i].bg }" aria-roledescription="carousel" aria-label="Featured">
     <div class="container hero-in">
-      <div class="h-art"><ProductArt :key="i" :vessel="slides[i].p.vessel" :color="slides[i].p.color" /></div>
+      <div class="h-art"><div :key="i" class="h-frame"><Photo :img="sitePhotos.hero[i]" :w="700" :ratio="1.2" priority sizes="(max-width: 760px) 80vw, 440px" /></div></div>
       <div class="h-copy" aria-live="polite">
         <p class="h-anim eyebrow">{{ slides[i].eyebrow }}</p>
         <h1 class="h-anim">{{ slides[i].title }}</h1>
@@ -81,7 +82,7 @@ const insta = computed(() => [...products, ...products].slice(0, 16));
   <!-- FEATURE ROWS -->
   <section class="container feats">
     <div v-for="(f, k) in features" :key="f.title" class="feat" :class="{ rev: k % 2 }">
-      <div v-clip class="feat-art" :style="{ background: f.p.tint }"><div v-parallax="0.08"><ProductArt :vessel="f.p.vessel" :color="f.p.color" /></div></div>
+      <div v-clip class="feat-art" :style="{ background: f.p.tint }"><div v-parallax="0.08"><Photo :img="sitePhotos.features[k]" :w="900" :ratio="0.75" /></div></div>
       <div v-reveal class="feat-copy">
         <h2>{{ f.title }}<span class="dot">.</span></h2>
         <p class="muted">{{ f.text }}</p>
@@ -94,14 +95,14 @@ const insta = computed(() => [...products, ...products].slice(0, 16));
   <!-- BEST OFFER -->
   <section class="section offer">
     <div class="container offer-in">
-      <div class="o-art l" v-parallax="0.15"><ProductArt vessel="pump" color="#E7A1B0" :deco="false" /></div>
+      <div class="o-art l" v-parallax="0.15"><Photo :img="sitePhotos.offerLeft" :w="440" :ratio="1.3" sizes="220px" /></div>
       <div v-reveal class="center">
         <h2 class="title">Best Offer — Up to 30%</h2>
         <p class="muted">Explore new arrivals and unlock discounts of up to 30% this week only.</p>
         <Countdown dark :hours="72" storage-key="home-offer" class="o-cd" />
         <RouterLink to="/shop?sale=1" class="btn">Shop the sale</RouterLink>
       </div>
-      <div class="o-art r" v-parallax="0.25"><ProductArt vessel="mist" color="#C9A47A" :deco="false" /></div>
+      <div class="o-art r" v-parallax="0.25"><Photo :img="sitePhotos.offerRight" :w="440" :ratio="1.3" sizes="220px" /></div>
     </div>
   </section>
 
@@ -137,7 +138,7 @@ const insta = computed(() => [...products, ...products].slice(0, 16));
     <h2 v-split class="title title-dot">Latest Journal</h2>
     <div v-reveal:stagger class="grid cols-3 mt">
       <RouterLink v-for="p in posts.slice(0, 3)" :key="p.slug" :to="`/journal/${p.slug}`" class="post">
-        <div class="post-img" :style="{ background: p.tint }"><span /></div>
+        <div class="post-img" :style="{ background: p.tint }"><Photo :img="postPhotos[p.slug]" :w="700" :ratio="0.625" sizes="(max-width: 760px) 100vw, 33vw" /></div>
         <p class="date">◷ {{ fmtDate(p.date) }}</p><h3>{{ p.title }}</h3><span class="more">Read more →</span>
       </RouterLink>
     </div>
@@ -147,7 +148,7 @@ const insta = computed(() => [...products, ...products].slice(0, 16));
   <section class="insta" aria-labelledby="ig">
     <h2 id="ig" class="title title-dot">Follow on Instagram</h2><p class="center muted">@aurelle.skin</p>
     <div class="ig-track">
-      <RouterLink v-for="(p, k) in insta" :key="k" :to="`/product/${p.slug}`" class="ig" :style="{ background: p.tint }" :aria-label="p.name"><ProductArt :vessel="p.vessel" :color="p.color" :deco="false" /><span class="ig-ov">♡ {{ 120 + k * 37 }}</span></RouterLink>
+      <RouterLink v-for="(p, k) in insta" :key="k" :to="`/product/${p.slug}`" class="ig" :style="{ background: p.tint }" :aria-label="p.name"><Photo :img="productPhotos[p.slug]" :w="440" :ratio="1" sizes="220px" /><span class="ig-ov">♡ {{ 120 + k * 37 }}</span></RouterLink>
     </div>
   </section>
 </template>
@@ -157,22 +158,23 @@ const insta = computed(() => [...products, ...products].slice(0, 16));
 .dot { color: var(--coral); }
 .hero { position: relative; transition: background .9s var(--ease); overflow: hidden; }
 .hero-in { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: min(78vh, 620px); gap: 40px; }
-.h-art { display: grid; place-items: center; svg { width: min(400px, 80%); } }
+.h-art { display: grid; place-items: center; }
+.h-frame { width: min(440px, 86%); aspect-ratio: 5/6; border-radius: 240px 240px var(--radius) var(--radius); overflow: hidden; box-shadow: 0 30px 60px -30px rgba(43,33,29,.45); }
 .h-copy { h1 { font-size: clamp(3rem, 7vw, 5.6rem); margin: 14px 0; } .btn { margin-top: 26px; } }
 .dots { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px;
   button { width: 10px; height: 10px; border-radius: 50%; background: rgba(43,33,29,.2); transition: all .4s; &.on { background: var(--coral); width: 28px; border-radius: 6px; } } }
-@media (max-width: 760px) { .hero-in { grid-template-columns: 1fr; text-align: center; padding-block: 40px 70px; } .h-art svg { width: 220px; } }
+@media (max-width: 760px) { .hero-in { grid-template-columns: 1fr; text-align: center; padding-block: 40px 70px; } .h-frame { width: 260px; } }
 
 .feats { display: grid; gap: 90px; }
 .feat { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; &.rev .feat-art { order: 2; } }
-.feat-art { border-radius: var(--radius); aspect-ratio: 4/3; display: grid; place-items: center; overflow: hidden; > div { width: 52%; } svg { width: 100%; } }
+.feat-art { border-radius: var(--radius); aspect-ratio: 4/3; display: grid; place-items: center; overflow: hidden; > div { width: 100%; height: 115%; } }
 .feat-copy { h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 18px; } ul { padding-left: 18px; margin: 18px 0 26px; li::marker { color: var(--coral); } } }
 @media (max-width: 860px) { .feat { grid-template-columns: 1fr; &.rev .feat-art { order: 0; } } }
 
 .offer { background: var(--grey); margin-top: 100px; overflow: hidden; }
 .offer-in { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 20px; }
 .o-cd { justify-content: center; margin: 28px 0; }
-.o-art svg { width: 100%; max-width: 220px; margin: auto; }
+.o-art { width: 100%; max-width: 220px; margin: auto; aspect-ratio: 10/13; border-radius: 110px 110px var(--radius) var(--radius); overflow: hidden; }
 @media (max-width: 760px) { .offer-in { grid-template-columns: 1fr; } .o-art { display: none; } }
 
 .brands { overflow: hidden; border-block: 1px solid var(--line); padding: 28px 0; }
@@ -186,12 +188,12 @@ blockquote { margin: 0 auto; max-width: 820px; p { font: 500 clamp(1.4rem, 2.6vw
 .t-nav { display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 28px; button { width: 42px; height: 42px; border: 1px solid var(--ink); border-radius: 50%; transition: all .3s; &:hover { background: var(--ink); color: #fff; } } }
 .tdot { width: 8px; height: 8px; border-radius: 50%; background: #d6ccc5; &.on { background: var(--coral); } }
 
-.post { display: block; .post-img { aspect-ratio: 16/10; border-radius: var(--radius); overflow: hidden; position: relative; span { position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.35); right: -10%; bottom: -20%; transition: transform .8s var(--ease); } }
-  &:hover span { transform: scale(1.5); } .date { font-size: 13px; color: var(--muted); margin-top: 16px; } h3 { font-size: 1.5rem; margin: 6px 0; } .more { color: var(--coral); font-size: 14px; } &:hover h3 { color: var(--coral); } }
+.post { display: block; .post-img { aspect-ratio: 16/10; border-radius: var(--radius); overflow: hidden; position: relative; img { transition: transform .8s var(--ease); } }
+  &:hover .post-img img { transform: scale(1.05); } .date { font-size: 13px; color: var(--muted); margin-top: 16px; } h3 { font-size: 1.5rem; margin: 6px 0; } .more { color: var(--coral); font-size: 14px; } &:hover h3 { color: var(--coral); } }
 
 .insta { padding-bottom: 40px; overflow: hidden; }
 .ig-track { display: flex; gap: 16px; width: max-content; animation: drift 50s linear infinite; margin-top: 30px; &:hover { animation-play-state: paused; } }
-.ig { position: relative; width: 220px; aspect-ratio: 1; border-radius: var(--radius); padding: 24px; overflow: hidden; svg { height: 100%; margin: auto; } }
+.ig { position: relative; width: 220px; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; }
 .ig-ov { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(43,33,29,.5); color: #fff; opacity: 0; transition: opacity .4s; }
 .ig:hover .ig-ov { opacity: 1; }
 </style>

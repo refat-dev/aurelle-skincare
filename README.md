@@ -64,3 +64,34 @@ src/stores/   Pinia shop store + postJSON helper
 src/motion/   directives + Lenis
 src/components, src/views
 ```
+
+## Photography
+
+All photos are free images from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license) and served from the Unsplash CDN in WebP/AVIF with responsive `srcset` and lazy loading. They are listed in `src/data/images.js`; replace the ids there to use your own photos.
+
+| Image | Photographer (Unsplash) | File |
+|---|---|---|
+| Serum bottle and dropper on a pink surface | [@luandmario](https://unsplash.com/@luandmario) | [image](https://images.unsplash.com/photo-1741896135512-084b251887f7) |
+| Jar of face cream with pink flowers on marble | [@keityeco](https://unsplash.com/@keityeco) | [image](https://images.unsplash.com/photo-1765964492963-b0aa8c172431) |
+| White pump bottle on a white table | [@sincerelymedia](https://unsplash.com/@sincerelymedia) | [image](https://images.unsplash.com/photo-1597931752949-98c74b5b159f) |
+| White cleanser tube on a pink surface | [@msbirgith](https://unsplash.com/@msbirgith) | [image](https://images.unsplash.com/photo-1616750819574-7e38aa8046fa) |
+| Pink facial mist spray bottle | [@nikfrdszrsln_](https://unsplash.com/@nikfrdszrsln_) | [image](https://images.unsplash.com/photo-1706067501076-b747fe8978aa) |
+| Dropper bottle on a yellow background | [@normals](https://unsplash.com/@normals) | [image](https://images.unsplash.com/photo-1713768704571-6aeb0d0e5105) |
+| Jar of white balm resting on a stone | [@eve__3d](https://unsplash.com/@eve__3d) | [image](https://images.unsplash.com/photo-1763503834047-ac85c4105c0b) |
+| Cream tubes on a yellow background | [@luandmario](https://unsplash.com/@luandmario) | [image](https://images.unsplash.com/photo-1741896136021-ae070f0b6f24) |
+| Small jar of lip balm on a wooden stand | [@toakley91](https://unsplash.com/@toakley91) | [image](https://images.unsplash.com/photo-1768235146463-328c98e7234d) |
+| Amber glass oil bottle on linen | [@towfiqu999999](https://unsplash.com/@towfiqu999999) | [image](https://images.unsplash.com/photo-1624454002302-36b824d7bd0a) |
+| Glass dropper bottle | [@dagerotip](https://unsplash.com/@dagerotip) | [image](https://images.unsplash.com/photo-1707539160277-e39464517645) |
+| Tube of eye cream on a white plate | [@msbirgith](https://unsplash.com/@msbirgith) | [image](https://images.unsplash.com/photo-1638609927040-8a7e97cd9d6a) |
+| Woman in a white robe spraying facial mist | [@kalosskin](https://unsplash.com/@kalosskin) | [image](https://images.unsplash.com/photo-1599847987657-881f11b92a75) |
+| Skincare serums and green leaves on a neutral background | [@mahendra_10](https://unsplash.com/@mahendra_10) | [image](https://images.unsplash.com/photo-1748543669178-efd3de4e64e0) |
+| Woman in a towel holding a jar of cream | [@plantadea](https://unsplash.com/@plantadea) | [image](https://images.unsplash.com/photo-1702312686957-572286d28e11) |
+| Skincare products with leaves on a light background | [@mahendra_10](https://unsplash.com/@mahendra_10) | [image](https://images.unsplash.com/photo-1748543668676-ea8241cb3886) |
+| Woman applying moisturiser to her face | [@ohleighann](https://unsplash.com/@ohleighann) | [image](https://images.unsplash.com/photo-1693004927824-f2623bbedc8b) |
+| White dropper bottle on a white surface | [@contentpixie](https://unsplash.com/@contentpixie) | [image](https://images.unsplash.com/photo-1576426863848-c21f53c60b19) |
+| Lotion bottle on an orange background | [@msbirgith](https://unsplash.com/@msbirgith) | [image](https://images.unsplash.com/photo-1623143445418-40c192fa3d11) |
+| Fresh botanicals beside a ceramic bowl | [@brookelark](https://unsplash.com/@brookelark) | [image](https://images.unsplash.com/photo-1483137140003-ae073b395549) |
+| Woman looking at her reflection in a mirror | [@plantadea](https://unsplash.com/@plantadea) | [image](https://images.unsplash.com/photo-1702312686889-a3071b4ff85c) |
+| Cosmetic serums arranged on clear round plates | [@mahendra_10](https://unsplash.com/@mahendra_10) | [image](https://images.unsplash.com/photo-1748543668646-e81cda0890f3) |
+| Skincare bottles in a woven basket | [@pokoskincare](https://unsplash.com/@pokoskincare) | [image](https://images.unsplash.com/photo-1629380108599-ea06489d66f5) |
+| Glass skincare container on a wooden table | [@pokoskincare](https://unsplash.com/@pokoskincare) | [image](https://images.unsplash.com/photo-1629732097571-b042b35aa3ed) |

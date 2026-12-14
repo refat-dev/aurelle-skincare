@@ -6,10 +6,11 @@
  */
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import ProductArt from "./ProductArt.vue";
 import Countdown from "./Countdown.vue";
 import { useShop } from "@/stores/shop";
 import { money } from "@/data/products";
+import Photo from "@/components/Photo.vue";
+import { productPhotos } from "@/data/images.js";
 const props = defineProps({ product: { type: Object, required: true }, showTimer: Boolean });
 const shop = useShop();
 const wished = computed(() => shop.wishlist.includes(props.product.id));
@@ -20,7 +21,7 @@ const off = computed(() => (props.product.oldPrice ? Math.round((1 - props.produ
   <article class="card">
     <div class="media" :style="{ background: product.tint }">
       <RouterLink :to="`/product/${product.slug}`" class="art" :aria-label="product.name">
-        <ProductArt :vessel="product.vessel" :color="product.color" :label="product.name" />
+        <Photo :img="productPhotos[product.slug]" :w="500" :ratio="1.05" sizes="(max-width: 760px) 50vw, 25vw" />
       </RouterLink>
       <div class="tags"><span v-if="product.isNew" class="tag">New</span><span v-if="off" class="tag">-{{ off }}%</span></div>
       <div class="actions">
@@ -38,8 +39,8 @@ const off = computed(() => (props.product.oldPrice ? Math.round((1 - props.produ
 <style scoped lang="scss">
 .card { text-align: center; }
 .media { position: relative; aspect-ratio: 1 / 1.05; border-radius: var(--radius); overflow: hidden; }
-.art { position: absolute; inset: 9% 14% 6%; svg { width: 100%; height: 100%; transition: transform .8s var(--ease); } }
-.card:hover .art svg { transform: translateY(-8px) scale(1.04) rotate(-2deg); }
+.art { position: absolute; inset: 0; :deep(img) { transition: transform .8s var(--ease); } }
+.card:hover .art :deep(img) { transform: scale(1.06); }
 .tags { position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; }
 .tag { background: #fff; border-radius: 4px; padding: 3px 9px; font-size: 11px; font-weight: 600; &:last-child:not(:first-child) { background: var(--ink); color: #fff; } }
 .actions { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; gap: 8px;

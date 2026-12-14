@@ -4,7 +4,8 @@ import { watch, onMounted, onUnmounted } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { useShop, FREE_SHIPPING } from "@/stores/shop";
 import { money } from "@/data/products";
-import ProductArt from "./ProductArt.vue";
+import Photo from "@/components/Photo.vue";
+import { productPhotos } from "@/data/images.js";
 const shop = useShop();
 const route = useRoute();
 watch(() => route.fullPath, () => (shop.drawer = false));
@@ -23,7 +24,7 @@ onMounted(() => addEventListener("keydown", esc)); onUnmounted(() => removeEvent
         <ul>
           <li v-if="!shop.lines.length" class="empty"><p>Your bag is empty.</p><RouterLink class="btn" to="/shop">Shop now</RouterLink></li>
           <li v-for="l in shop.lines" :key="l.id" class="line">
-            <span class="thumb" :style="{ background: l.product.tint }"><ProductArt :vessel="l.product.vessel" :color="l.product.color" :deco="false" /></span>
+            <span class="thumb" :style="{ background: l.product.tint }"><Photo :img="productPhotos[l.product.slug]" :w="160" :ratio="1.1" sizes="80px" /></span>
             <div><RouterLink :to="`/product/${l.product.slug}`" class="nm">{{ l.product.name }}</RouterLink>
               <div class="qty"><button aria-label="Decrease" @click="shop.setQty(l.id, l.qty - 1)">−</button><span>{{ l.qty }}</span><button aria-label="Increase" @click="shop.setQty(l.id, l.qty + 1)">+</button></div>
               <button class="rm" @click="shop.remove(l.id)">Remove</button></div>
@@ -43,7 +44,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .meter { padding: 16px 24px; font-size: 14px; .bar { height: 4px; background: var(--line); border-radius: 4px; margin-top: 8px; span { display: block; height: 100%; background: var(--coral); border-radius: 4px; transition: width .6s var(--ease); } } }
 ul { list-style: none; margin: 0; padding: 8px 24px; flex: 1; overflow-y: auto; }
 .line { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.thumb { border-radius: 10px; padding: 6px; height: 84px; svg { height: 100%; margin: auto; } }
+.thumb { border-radius: 10px; height: 84px; overflow: hidden; }
 .nm { font-weight: 500; font-size: 14px; } .qty { display: inline-flex; border: 1px solid var(--line); border-radius: 20px; margin-top: 6px; button { width: 28px; } span { width: 22px; text-align: center; font-size: 13px; } }
 .rm { display: block; font-size: 12px; text-decoration: underline; color: var(--muted); margin-top: 4px; }
 .empty { text-align: center; padding: 60px 0; p { margin-bottom: 16px; } }

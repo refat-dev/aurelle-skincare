@@ -2,12 +2,13 @@
 /** Product detail: art, price, ingredients tabs, quantity, add to bag, wishlist, related. */
 import { computed, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
-import ProductArt from "@/components/ProductArt.vue";
 import ProductCard from "@/components/ProductCard.vue";
 import Countdown from "@/components/Countdown.vue";
 import NotFoundView from "./NotFoundView.vue";
 import { useShop } from "@/stores/shop";
 import { bySlug, products, money } from "@/data/products";
+import Photo from "@/components/Photo.vue";
+import { productPhotos } from "@/data/images.js";
 
 const route = useRoute(), shop = useShop();
 const p = computed(() => bySlug(route.params.slug));
@@ -20,7 +21,7 @@ const related = computed(() => products.filter((x) => x.id !== p.value?.id && x.
   <div v-else class="container pv">
     <nav class="bc" aria-label="Breadcrumb"><RouterLink to="/">Home</RouterLink> / <RouterLink :to="`/shop?category=${p.category}`">{{ p.category }}</RouterLink> / <span>{{ p.name }}</span></nav>
     <div class="pv-grid">
-      <div v-clip class="art" :style="{ background: p.tint }"><ProductArt :vessel="p.vessel" :color="p.color" :label="p.name" /></div>
+      <div v-clip class="art" :style="{ background: p.tint }"><Photo :img="productPhotos[p.slug]" :w="900" :ratio="1" priority /></div>
       <div v-reveal class="info">
         <p class="eyebrow">{{ p.category }} · {{ p.size }}</p>
         <h1>{{ p.name }}</h1>
@@ -49,7 +50,7 @@ const related = computed(() => products.filter((x) => x.id !== p.value?.id && x.
 <style scoped lang="scss">
 .pv { padding-top: 34px; } .bc { font-size: 13px; color: var(--muted); margin-bottom: 24px; a:hover { color: var(--coral); } }
 .pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 80px); }
-.art { border-radius: var(--radius); aspect-ratio: 1; display: grid; place-items: center; position: sticky; top: 140px; svg { width: 70%; } }
+.art { border-radius: var(--radius); aspect-ratio: 1; overflow: hidden; position: sticky; top: 140px; }
 .info h1 { font-size: clamp(2.4rem, 4vw, 3.4rem); margin: 10px 0; }
 .price { font-size: 1.6rem; color: var(--coral); font-weight: 600; margin: 12px 0 16px; s { color: var(--muted); font-size: 1.1rem; font-weight: 400; } }
 .deal { margin: 20px 0; p { font-size: 13px; margin-bottom: 6px; } }
