@@ -25,7 +25,7 @@ const routes = [
 ];
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   // Page transition handles the visual; jump to top (or a #hash) on navigation.
   scrollBehavior: (to) => (to.hash ? { el: to.hash, top: 100 } : { top: 0 }),

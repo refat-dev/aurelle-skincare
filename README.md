@@ -1,4 +1,21 @@
-# Aurelle — Skincare Boutique (Website 02 · Minimalin-inspired)
+# Aurelle — Skincare Boutique (Minimalin-inspired)
+
+> **Live demo:** https://refat-dev.github.io/aurelle-skincare/  
+> **Repository:** https://github.com/refat-dev/aurelle-skincare
+
+## GitHub Pages deployment
+
+The live demo is a static build published from the `gh-pages` branch:
+
+```bash
+npm install
+npm run build:pages   # static build for https://refat-dev.github.io/aurelle-skincare/
+```
+
+`build:pages` builds the site under the `/aurelle-skincare/` base path and runs `scripts/gh-pages.mjs`, which prefixes the base path and adds `scripts/gh-shim.js`.
+
+GitHub Pages can't run server code, so on the live demo the shim handles the `/api/*` calls in the browser. Forms, validation and the other flows still work, but the data is saved in your browser's localStorage, and every message says "(Demo mode: saved in your browser.)". To store real submissions on a server, deploy the normal Node build (`npm run build` + `npm start`), as described below.
+
 
 A full skincare eCommerce site. The section order follows the **Minimalin home-4** reference: announcement bar, centred-logo header with nav badges, hero slider, trending products with live countdowns, alternating feature rows, best-offer countdown, before/after slider, brand strip, testimonials, journal and an Instagram strip. Branding, copy, artwork and code are original.
 

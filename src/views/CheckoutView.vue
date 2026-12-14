@@ -15,7 +15,7 @@ async function submit() {
   if (Object.keys(errors.value).length) return;
   state.value = "loading";
   try {
-    const { order } = await postJSON("/api/orders", { customer: f, items: shop.bag });
+    const { order } = await postJSON("/api/orders", { customer: f, items: shop.lines.map((l) => ({ id: l.id, qty: l.qty, name: l.product.name, price: l.product.price })), shippingCost: shop.shipping });
     shop.clear(); router.push(`/order/${order.id}?total=${order.total}`);
   } catch (e) { state.value = "err"; msg.value = e.message; }
 }

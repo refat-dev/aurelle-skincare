@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Aurelle — Minimalin-inspired skincare boutique. Vue 3 + Vite frontend, Express API.",
+  "description": "Aurelle \u2014 Minimalin-inspired skincare boutique. Vue 3 + Vite frontend, Express API.",
   "scripts": {
     "dev": "concurrently -n api,web -c yellow,cyan \"node --watch server/index.js\" \"vite\"",
     "build": "vite build",
     "start": "NODE_ENV=production node server/index.js",
-    "preview": "npm run build && npm start"
+    "preview": "npm run build && npm start",
+    "build:pages": "BASE_PATH=/aurelle-skincare vite build && node scripts/gh-pages.mjs dist /aurelle-skincare --spa --routes scripts/spa-routes.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.0.0",
